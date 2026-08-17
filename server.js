@@ -1,6 +1,6 @@
 /* eslint-disable prefer-destructuring */
 require('dotenv').config();
-require('./config/databse');
+require('./config/database');
 
 const express = require('express');
 
@@ -53,9 +53,6 @@ app.use(isSignedIn);
 // PRIVATE ROUTES
 app.get('/auth/sign-out', authCtrl.signout);
 
-app.get('/protected', async (req, res) => {
-  res.send(`You are logged in as ${req.session.user.username}`);
-});
 
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`);
